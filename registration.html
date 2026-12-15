@@ -49,6 +49,44 @@ if ('serviceWorker' in navigator) {
     line-height: 1.3;
     margin: 4px 0 20px;
   }
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(10, 20, 50, 0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .popup-overlay.show {
+    display: flex;
+  }
+  .popup-box {
+    background: #fff;
+    border-top: 8px solid #c9a227;
+    border-radius: 12px;
+    max-width: 440px;
+    width: 100%;
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.5;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  #reg-popup-close {
+    margin-top: 8px;
+    min-width: 180px;
+    min-height: 52px;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    background: #142850;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -67,8 +105,7 @@ if ('serviceWorker' in navigator) {
 </nav>
 
 <main class="page-content">
-  <p class="reg-closed-notice">Registration for Fall '26 Rec League Is Closed</p>
-  <h1>League Registration</h1>
+  <h1>Winter/Spring '27 Rec League</h1>
   <p class="schedule-intro">Submit one form for each player in household.</p>
 
   <form class="message-form" data-thankyou="ty-registration" method="POST" name="registration" id="registration-form">
@@ -115,6 +152,15 @@ if ('serviceWorker' in navigator) {
   </div>
 </main>
 
+<div class="popup-overlay" id="reg-popup" role="dialog" aria-modal="true" aria-labelledby="reg-popup-title">
+  <div class="popup-box">
+    <h2 id="reg-popup-title">Thank You for Registering!</h2>
+    <p>Your registration has been received.</p>
+    <p>A confirmation email should arrive shortly. If you do not see it, please check your spam folder.</p>
+    <button type="button" id="reg-popup-close">Close</button>
+  </div>
+</div>
+
 <footer class="site-footer">
   Bridgewater Bocce
 </footer>
@@ -152,17 +198,29 @@ document.querySelectorAll('form[name]').forEach(function (form) {
       }
     }
     var data = new URLSearchParams(new FormData(form)).toString();
-    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMkGBGIQ7rkJJpaoPobaXoiK7rCSyQID1cptC16Pa7vwQt_olHl2HwZR9KGYi8_Ueo/exec';
-    fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
-      .then(function () {
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwW_6opifZPfEA1vOkmC96VgV2HgBCRVUPXIaCqX7UWyZUf6m0FHgM7B2ag0C2LH2ypQg/exec';
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = 'Sending\u2026';
+    fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
+      .then(function (response) { return response.json(); })
+      .then(function (reply) {
+        if (reply.result !== 'success') throw new Error('Not saved');
         form.style.display = 'none';
         var ty = document.getElementById(form.getAttribute('data-thankyou'));
         if (ty) ty.classList.add('show');
+        document.getElementById('reg-popup').classList.add('show');
+        document.getElementById('reg-popup-close').focus();
       })
       .catch(function () {
-        alert('There was a problem submitting the form. Please check your connection and try again.');
+        button.disabled = false;
+        button.textContent = 'Submit';
+        alert('We could not confirm your registration. Please check your connection and try again.');
       });
   });
+});
+document.getElementById('reg-popup-close').addEventListener('click', function () {
+  document.getElementById('reg-popup').classList.remove('show');
 });
 </script>
 
