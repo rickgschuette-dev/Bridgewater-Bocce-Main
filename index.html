@@ -600,7 +600,7 @@ Bridgewater Bocce
   // Everything about playing history goes into the Sheet's "Played Previously" column
   function playingHistory() {
     if (yes.checked) return 'Yes';
-    var parts = ['No'];
+    var parts = ['No, not a returning team player'];
     form.querySelectorAll('[name=experience]:checked').forEach(function (box) {
       parts.push(box.parentNode.textContent.trim());
     });
