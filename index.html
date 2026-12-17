@@ -384,6 +384,49 @@ font-size: 17px;
     border-radius: 8px;
     cursor: pointer;
   }
+
+/* Winter/Spring 2027 registration content */
+.reg27 { --navy:#123047; --green:#2f6e59; --gold:#d9a441; --muted:#62717b; --line:#d8dedb; }
+.reg27 *, .reg27 { box-sizing:border-box; }
+.reg27 .season { padding:26px 30px; background:#e9f0e9; border-left:6px solid var(--green); border-radius:4px; margin-bottom:30px; }
+.reg27 h2 { margin:0 0 10px; font:700 1.65rem Georgia,serif; color:var(--navy); }
+.reg27 .season p { max-width:850px; margin:0; font-size:1.06rem; }
+.reg27 .card { background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 9px 25px #12304713; overflow:hidden; }
+.reg27 .card-head { padding:27px 30px 22px; background:#fbfcfa; border-bottom:1px solid var(--line); }
+.reg27 .card-head p { margin:0; color:var(--muted); }
+.reg27 form { padding:0 30px 30px; }
+.reg27 fieldset { border:0; padding:26px 0; margin:0; border-bottom:1px solid var(--line); }
+.reg27 fieldset:last-of-type { border-bottom:0; }
+.reg27 legend { padding:0; font:700 1.4rem Georgia,serif; color:var(--navy); }
+.reg27 .hint { margin:6px 0 16px; color:var(--muted); font-size:.94rem; }
+.reg27 .choices { display:flex; gap:12px; flex-wrap:wrap; }
+.reg27 .choice { display:flex; align-items:flex-start; gap:9px; padding:11px 13px; border:1px solid var(--line); border-radius:5px; cursor:pointer; background:#fff; }
+.reg27 .choice:hover { border-color:var(--green); background:#f6faf7; }
+.reg27 input { accent-color:var(--green); }
+.reg27 input[type=radio], .reg27 input[type=checkbox] { margin-top:4px; width:17px; height:17px; }
+.reg27 .conditional { margin-top:19px; padding:17px 19px; border-radius:5px; background:#f1f6f3; border-left:4px solid var(--green); }
+.reg27 .conditional[hidden] { display:none; }
+.reg27 .conditional p { margin:0 0 13px; }
+.reg27 .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:17px 20px; }
+.reg27 .full { grid-column:1 / -1; }
+.reg27 label:not(.choice) { display:block; font-weight:650; font-size:.94rem; margin-bottom:6px; }
+.reg27 .required { color:#a6332e; }
+.reg27 input[type=text], .reg27 input[type=email], .reg27 input[type=tel], .reg27 textarea { width:100%; padding:11px 12px; border:1px solid #b8c2c4; border-radius:4px; font:inherit; background:white; }
+.reg27 input:focus, .reg27 textarea:focus { outline:3px solid #d3e5dc; border-color:var(--green); }
+.reg27 textarea { min-height:105px; resize:vertical; }
+.reg27 .stack { display:grid; gap:10px; }
+.reg27 .note { margin:18px 0; color:var(--muted); font-size:.91rem; }
+.reg27 button { border:0; border-radius:4px; background:var(--green); color:#fff; padding:13px 21px; font:700 1rem system-ui,sans-serif; cursor:pointer; }
+.reg27 button:hover { background:#245b49; }
+.reg27 .clear-button { background:#fff; color:var(--navy); border:1px solid #9aa9a4; padding:9px 15px; margin:16px 0 24px; }
+.reg27 .clear-button:hover { background:#edf3ef; }
+.reg27 .form-actions { display:flex; gap:14px; flex-wrap:wrap; }
+.reg27 .submit-button { padding:16px 32px; font-size:1.15rem; }
+.reg27 .restart-button { background:#a83232; padding:16px 24px; }
+.reg27 .restart-button:hover { background:#842626; }
+@media (max-width:650px) { .reg27 .grid { grid-template-columns:1fr; } .reg27 .full { grid-column:auto; } .reg27 .card-head, .reg27 form, .reg27 .season { padding-left:20px; padding-right:20px; } }
+.reg27 [hidden] { display:none !important; }
+.reg27 .thank-you { margin:0; padding:24px 30px; background:#e5f3e9; border-left:4px solid var(--green); }
 </style>
 </head>
 <body>
@@ -461,49 +504,65 @@ font-size: 17px;
 <a href="brevard-travel-league.html">Brevard Bocce<br>Travel League</a>
 <a href="contact.html">Contact</a>
 </nav>
-<main class="page-content">
+<main class="page-content reg27">
   <p class="home-screen-links"><a href="add-to-home-screen.html">Add Bridgewater Bocce to your phone</a></p>
-  <h1>Winter/Spring '27 Rec League</h1>
-  <p class="schedule-intro">Submit one form for each player in household.</p>
 
-  <form class="message-form" data-thankyou="ty-registration" method="POST" name="registration" id="registration-form">
-    <input type="hidden" name="form-name" value="registration">
-    <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+    <section class="season" aria-labelledby="season-title">
+      <h2 id="season-title">Winter/Spring 2027 Season</h2>
+      <p>Our Bridgewater Bocce Recreational League's Winter/Spring 2027 season will begin in early February. We anticipate having 10 teams, with six players per team, for a total of 60 players. We expect our game times to continue on Mondays at 2:30 and 4:30 p.m. If we have additional players, additional game days will be considered.</p>
+    </section>
 
-    <label for="reg-first">First Name</label>
-    <input type="text" id="reg-first" name="First Name" required>
+    <section class="card" aria-labelledby="form-title">
+      <div class="card-head"><h2 id="form-title">Player Registration Form</h2><p>Please complete one registration for each player.</p></div>
+      <form id="registration-form" name="registration" method="POST">
+        <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <button type="reset" class="clear-button">Clear form</button>
+        <fieldset>
+          <legend>Player status</legend>
+          <p class="hint">Have you previously played on an assigned team in the Bridgewater Recreational Bocce League and wish to play next season? <span class="required">*</span></p>
+          <p style="color:#a6332e; font-weight:700; margin:0 0 16px;">If you select No, additional questions will appear below for you to complete before submitting the form.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="returning" value="yes" required> Yes</label>
+            <label class="choice"><input type="radio" name="returning" value="no"> No</label>
+          </div>
+          <div id="returning-message" class="conditional" hidden><p><strong>Great, please fill out and submit the contact form below.</strong></p></div>
+          <div id="new-player" class="conditional" hidden>
+            <p><strong>I have played bocce in the past, including:</strong> <span class="hint">(Select all that apply.)</span></p>
+            <div class="stack">
+              <label class="choice"><input type="checkbox" name="experience" value="tournaments"> One or more tournaments</label>
+              <label class="choice"><input type="checkbox" name="experience" value="beginner-classes"> Attended BW YOU Beginner Bocce classes</label>
+              <label class="choice"><input type="checkbox" name="experience" value="clinics"> I have attended special BW Bocce clinics</label>
+              <label class="choice"><input type="checkbox" name="experience" value="travel-league"> I have played on a Brevard Bocce Travel League club</label>
+            </div>
+          </div>
+          <div id="beginner-registration" class="conditional" hidden>
+            <p><strong>Upcoming beginner series</strong></p>
+            <label class="choice"><input type="checkbox" name="beginner-series"> I am registered for the BW YOU Winter Semester '27 Beginner Bocce Series</label>
+          </div>
+        </fieldset>
 
-    <label for="reg-last">Last Name</label>
-    <input type="text" id="reg-last" name="Last Name" required>
+        <fieldset>
+          <legend>Player contact information</legend>
+          <p class="hint">All fields are required. Email addresses and phone numbers must match their confirmation fields.</p>
+          <div class="grid">
+            <div><label for="first">First name <span class="required">*</span></label><input id="first" name="First Name" type="text" autocomplete="given-name" required></div>
+            <div><label for="last">Last name <span class="required">*</span></label><input id="last" name="Last Name" type="text" autocomplete="family-name" required></div>
+            <div><label for="email">Email address <span class="required">*</span></label><input id="email" name="Email Address" type="email" autocomplete="email" required></div>
+            <div><label for="email-confirm">Confirm email address <span class="required">*</span></label><input id="email-confirm" name="Confirm Email Address" type="email" autocomplete="email" required></div>
+            <div><label for="phone">Phone number <span class="required">*</span></label><input id="phone" name="Text Number" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required></div>
+            <div><label for="phone-confirm">Confirm phone number <span class="required">*</span></label><input id="phone-confirm" name="Confirm Text Number" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required></div>
+          </div>
+        </fieldset>
 
-    <label for="reg-email">Email Address</label>
-    <input type="email" id="reg-email" name="Email Address" required>
-
-    <label for="reg-email2">Confirm Email Address</label>
-    <input type="email" id="reg-email2" name="Confirm Email Address" required>
-
-    <label for="reg-phone">Text Number</label>
-    <input type="tel" id="reg-phone" name="Text Number" required>
-
-    <label for="reg-phone2">Confirm Text Number</label>
-    <input type="tel" id="reg-phone2" name="Confirm Text Number" required>
-
-    <label style="font-weight:bold;">Have you played in the BW Rec League previously?</label>
-    <div class="checkbox-row">
-      <label><input type="checkbox" name="Played Previously" value="Yes"> Yes</label>
-      <label><input type="checkbox" name="Played Previously" value="No, I am new"> No, I am new</label>
-      <label><input type="checkbox" name="Played Previously" value="No, but I play often"> No, but I play often</label>
-    </div>
-
-    <div class="confirm-error"></div>
-
-    <button type="submit">Submit</button>
-  </form>
-
-  <div class="thank-you" id="ty-registration">
-    <h2>Thank You!</h2>
-    <p>We will contact you with further information as we draw closer to the start of the schedule.</p>
-  </div>
+        <p class="note">Submitting this registration indicates your interest in participating. Team assignments and game schedules will be communicated prior to the beginning of the season. Registration does not guarantee a team position.</p>
+        <div class="form-actions">
+          <button type="submit" class="submit-button">Submit Form</button>
+          <button type="reset" class="restart-button">Clear Form and Start Again</button>
+        </div>
+        <div class="confirm-error" role="alert"></div>
+      </form>
+      <div class="thank-you" id="ty-registration" role="status"><p>Thank you for registering for the Bridgewater Bocce Recreational League's Winter/Spring 2027 season. Additional information regarding team assignments, game schedules and the official season start date will be communicated by email.</p></div>
+    </section>
 </main>
 <div class="popup-overlay" id="reg-popup" role="dialog" aria-modal="true" aria-labelledby="reg-popup-title">
   <div class="popup-box">
@@ -519,62 +578,92 @@ Bridgewater Bocce
 </footer>
 
 <script>
-document.querySelectorAll('form[name]').forEach(function (form) {
+(function () {
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwW_6opifZPfEA1vOkmC96VgV2HgBCRVUPXIaCqX7UWyZUf6m0FHgM7B2ag0C2LH2ypQg/exec';
+  var form = document.getElementById('registration-form');
+  var $ = function (id) { return document.getElementById(id); };
+  var yes = form.querySelector('[name=returning][value=yes]');
+  var no = form.querySelector('[name=returning][value=no]');
+  var errorBox = form.querySelector('.confirm-error');
+
+  function showPlayerPath() {
+    $('returning-message').hidden = !yes.checked;
+    $('new-player').hidden = !no.checked;
+    $('beginner-registration').hidden = !no.checked;
+  }
+  function showError(message, field) {
+    errorBox.textContent = message;
+    errorBox.style.display = 'block';
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (field) field.focus();
+  }
+  // Everything about playing history goes into the Sheet's "Played Previously" column
+  function playingHistory() {
+    if (yes.checked) return 'Yes';
+    var parts = ['No'];
+    form.querySelectorAll('[name=experience]:checked').forEach(function (box) {
+      parts.push(box.parentNode.textContent.trim());
+    });
+    if (form.querySelector('[name=beginner-series]').checked) {
+      parts.push("Registered for BW YOU Winter '27 Beginner Series");
+    }
+    return parts.join('; ');
+  }
+
+  yes.addEventListener('change', showPlayerPath);
+  no.addEventListener('change', showPlayerPath);
+  form.addEventListener('reset', function () {
+    errorBox.style.display = 'none';
+    setTimeout(showPlayerPath, 0);
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email1 = form.querySelector('#reg-email');
-    var email2 = form.querySelector('#reg-email2');
-    var phone1 = form.querySelector('#reg-phone');
-    var phone2 = form.querySelector('#reg-phone2');
-    var errorBox = form.querySelector('.confirm-error');
-    if (email1 && email2 && phone1 && phone2) {
-      var emailsMatch = email1.value.trim().toLowerCase() === email2.value.trim().toLowerCase();
-      var digitsOnly = function (v) { return v.replace(/\D/g, ''); };
-      var phonesMatch = digitsOnly(phone1.value) === digitsOnly(phone2.value);
-      if (!emailsMatch || !phonesMatch) {
-        if (errorBox) {
-          if (!emailsMatch && !phonesMatch) {
-            errorBox.textContent = 'Your Email Address and Text Number do not match their confirmation fields below them. Please check both and try again.';
-          } else if (!emailsMatch) {
-            errorBox.textContent = 'Your Email Address and Confirm Email Address do not match. Please check and try again.';
-          } else {
-            errorBox.textContent = 'Your Text Number and Confirm Text Number do not match. Please check and try again.';
-          }
-          errorBox.style.display = 'block';
-          errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        (!emailsMatch ? email2 : phone2).focus();
-        return;
-      }
-      if (errorBox) {
-        errorBox.style.display = 'none';
-      }
+    errorBox.style.display = 'none';
+    var digitsOnly = function (v) { return v.replace(/\D/g, ''); };
+    if (!yes.checked && !no.checked) {
+      showError('Please answer Yes or No under Player status.', yes);
+      return;
     }
-    var data = new URLSearchParams(new FormData(form)).toString();
-    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwW_6opifZPfEA1vOkmC96VgV2HgBCRVUPXIaCqX7UWyZUf6m0FHgM7B2ag0C2LH2ypQg/exec';
+    if (!form.reportValidity()) return;
+    var emailsMatch = $('email').value.trim().toLowerCase() === $('email-confirm').value.trim().toLowerCase();
+    var phonesMatch = digitsOnly($('phone').value) === digitsOnly($('phone-confirm').value);
+    if (!emailsMatch) {
+      showError('Your email address and confirmation email address do not match. Please check and try again.', $('email-confirm'));
+      return;
+    }
+    if (!phonesMatch) {
+      showError('Your phone number and confirmation phone number do not match. Please check and try again.', $('phone-confirm'));
+      return;
+    }
+
+    var data = new URLSearchParams(new FormData(form));
+    ['returning', 'experience', 'beginner-series'].forEach(function (name) { data.delete(name); });
+    data.set('Played Previously', playingHistory());
+
     var button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     button.textContent = 'Sending\u2026';
-    fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
+    fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
       .then(function (response) { return response.json(); })
       .then(function (reply) {
         if (reply.result !== 'success') throw new Error('Not saved');
         form.style.display = 'none';
-        var ty = document.getElementById(form.getAttribute('data-thankyou'));
-        if (ty) ty.classList.add('show');
-        document.getElementById('reg-popup').classList.add('show');
-        document.getElementById('reg-popup-close').focus();
+        $('ty-registration').classList.add('show');
+        $('reg-popup').classList.add('show');
+        $('reg-popup-close').focus();
       })
       .catch(function () {
         button.disabled = false;
-        button.textContent = 'Submit';
+        button.textContent = 'Submit Form';
         alert('We could not confirm your registration. Please check your connection and try again.');
       });
   });
-});
-document.getElementById('reg-popup-close').addEventListener('click', function () {
-  document.getElementById('reg-popup').classList.remove('show');
-});
+
+  $('reg-popup-close').addEventListener('click', function () {
+    $('reg-popup').classList.remove('show');
+  });
+})();
 </script>
 
 </body>
